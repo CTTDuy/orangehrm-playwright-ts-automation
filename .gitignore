@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Auth state — contains a live session token, NEVER commit
+.auth/
+
+# Playwright / test outputs (generated)
+test-results/
+playwright-report/
+allure-results/
+allure-report/
+reports/
+blob-report/
+playwright/.cache/
+
+# Python (legacy login suite)
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local exploration scratch
+exploration/
+_probe*.ts
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Claude local
+.claude/

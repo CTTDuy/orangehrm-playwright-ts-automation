@@ -1,0 +1,24 @@
+{
+  "name": "orangehrm-login-tests",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript suite for the OrangeHRM login page",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:p0": "playwright test -g @P0",
+    "test:e2e": "playwright test --project=setup --project=e2e",
+    "test:login": "playwright test --project=login-tests",
+    "report": "playwright show-report",
+    "allure:history": "cp -r allure-report/history allure-results/ 2>/dev/null || true",
+    "allure:generate": "npm run allure:history && allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "allure-playwright": "^3.10.0",
+    "typescript": "^5.6.0"
+  }
+}
