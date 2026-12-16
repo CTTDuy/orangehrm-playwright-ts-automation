@@ -9,7 +9,7 @@ on:
     - cron: "17 1 * * 1" # Mondays 08:17 Vietnam time
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
@@ -30,7 +30,8 @@ jobs:
   e2e:
     name: E2E on the public demo
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # Pinned: the installed Playwright has no Chromium build for the newest runner image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
