@@ -1,10 +1,11 @@
 {
-  "name": "orangehrm-login-tests",
+  "name": "orangehrm-playwright-ts-automation",
   "version": "1.0.0",
-  "description": "Playwright TypeScript suite for the OrangeHRM login page",
+  "description": "Manual test cases and Playwright + TypeScript E2E automation for the OrangeHRM demo",
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "typecheck": "tsc --noEmit -p .",
     "test:headed": "playwright test --headed",
     "test:p0": "playwright test -g @P0",
     "test:e2e": "playwright test --project=setup --project=e2e",
@@ -20,5 +21,6 @@
     "@types/node": "^22.0.0",
     "allure-playwright": "^3.10.0",
     "typescript": "^5.6.0"
-  }
+  },
+  "private": true
 }

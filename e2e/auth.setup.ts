@@ -15,6 +15,8 @@ setup('authenticate as Admin', async ({ page }) => {
   await login.goto();
   await login.login('Admin', 'admin123');
   // Confirm we actually reached the dashboard before persisting state.
+  // The demo can take well over the 5s assertion default to finish the redirect.
+  await page.waitForURL(/\/dashboard\/index/, { timeout: 45_000 });
   await expect(page).toHaveURL(/.*\/dashboard\/index/);
   await page.context().storageState({ path: AUTH_FILE });
 });

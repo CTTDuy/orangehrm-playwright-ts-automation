@@ -44,13 +44,9 @@ test.describe('Directory', { tag: '@P0' }, () => {
   test('an unlikely Job Title + Location combo shows no results (DIR-004)', async ({ directory }) => {
     await directory.goto();
     await directory.searchByJobTitleAndLocation('Chief Financial Officer', 'Texas R&D');
-    // Either the explicit "No Records Found" message, or simply zero cards.
-    const cardCount = await directory.cards.count();
-    if (cardCount === 0) {
-      await expect(directory.noRecords).toBeVisible();
-    } else {
-      // If the demo data ever populates this combo, at least the cards render.
-      await expect(directory.cards.first()).toBeVisible();
-    }
+    // Either the explicit "No Records Found" message or, if the demo data ever
+    // populates this combo, the cards. One retrying assertion instead of reading
+    // the card count while the previous result is still being replaced.
+    await expect(directory.noRecords.or(directory.cards.first()).first()).toBeVisible();
   });
 });

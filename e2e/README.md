@@ -19,9 +19,9 @@ e2e/
 └── specs/<module>/*.spec.ts
 ```
 
-### Key design decisions (Senior-QA rationale)
+### Key design decisions
 - **Auth once, reuse everywhere.** `auth.setup.ts` is a Playwright *setup project*;
-  every test loads its `storageState`, so we don't re-login 64 times against a slow
+  every test loads its `storageState`, so we don't re-login 72 times against a slow
   public demo. Auth flakiness is isolated to one step.
 - **Page Object Model.** Selectors live in `pages/`; specs read like test cases.
   `BasePage` encodes the repeating OXD patterns once.
@@ -54,6 +54,6 @@ Reports: HTML + Allure are configured in `playwright.config.ts`
 ## Coverage
 
 P0 critical-path specs for: Global (nav/access), Admin, PIM, Leave, Time,
-Recruitment, Claim, Performance, My Info, Directory, Buzz. ~64 automated tests.
+Recruitment, Claim, Performance, My Info, Directory, Buzz. 72 automated tests.
 The remaining P1/P2 manual cases in `../testcases/` are the backlog to automate
 next, module by module, on this same framework.

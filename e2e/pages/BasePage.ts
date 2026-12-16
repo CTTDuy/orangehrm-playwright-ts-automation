@@ -73,8 +73,13 @@ export class BasePage {
   async pickAutocomplete(label: string, query: string): Promise<void> {
     const group = this.page.locator('.oxd-input-group', { hasText: label });
     await group.locator('input').fill(query);
-    const option = this.page.locator('.oxd-autocomplete-dropdown .oxd-autocomplete-option').first();
-    await option.waitFor({ state: 'visible', timeout: 10_000 });
+    // While the lookup is in flight the dropdown shows a "Searching...." row.
+    // Clicking that placeholder leaves the field "Invalid", so wait for a real result.
+    const option = this.page
+      .locator('.oxd-autocomplete-dropdown .oxd-autocomplete-option')
+      .filter({ hasNotText: /Searching|No Records Found/i })
+      .first();
+    await option.waitFor({ state: 'visible', timeout: 20_000 });
     await option.click();
   }
 

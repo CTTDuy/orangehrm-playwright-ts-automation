@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: '.',
   // Per-step screenshots + slow demo site need more than the 30s default.
   timeout: 60_000,
+  // Assertions poll for 5s by default, which the demo's redirects regularly exceed.
+  expect: { timeout: 15_000 },
   fullyParallel: true,
   // Public demo site is slow and rate-limits under load. Cap concurrency so
   // parallel workers don't trigger timeouts/bounces. Raise for a real env.
