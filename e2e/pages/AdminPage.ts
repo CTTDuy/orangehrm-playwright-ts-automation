@@ -54,7 +54,16 @@ export class AdminPage extends BasePage {
     await this.deleteRowContaining(username);
   }
 
+  /**
+   * Call right after saving. The list is sorted by name and shows 50 rows per page, so on the
+   * shared demo a new "user..." can land on page 2: search for it instead of reading page 1.
+   */
   async expectUserListed(username: string): Promise<void> {
+    // The app returns to the list by itself about 3s after the toast. Wait for that:
+    // a goto() here would collide with it and fail with net::ERR_ABORTED.
+    await this.page.waitForURL(/\/admin\/viewSystemUsers/, { timeout: 30_000, waitUntil: 'domcontentloaded' });
+    await this.waitForReady();
+    await this.searchByUsername(username);
     await expect(this.rowContaining(username)).toBeVisible();
   }
 }

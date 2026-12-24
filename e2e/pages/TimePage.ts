@@ -82,6 +82,10 @@ export class TimePage extends BasePage {
   }
 
   async expectCustomerListed(name: string): Promise<void> {
+    // The app returns to the list by itself after the toast. Wait for that instead of
+    // calling goto(), which can collide with it and fail with net::ERR_ABORTED.
+    await this.page.waitForURL(/\/time\/viewCustomers/, { timeout: 30_000, waitUntil: 'domcontentloaded' });
+    await this.waitForReady();
     await expect(this.rowContaining(name)).toBeVisible();
   }
 

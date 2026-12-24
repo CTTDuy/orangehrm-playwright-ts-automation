@@ -63,6 +63,10 @@ export class ClaimPage extends BasePage {
   }
 
   async expectEventListed(name: string): Promise<void> {
+    // The app returns to the list by itself after the toast. Wait for that instead of
+    // calling goto(), which can collide with it and fail with net::ERR_ABORTED.
+    await this.page.waitForURL(/\/claim\/viewEvents/, { timeout: 30_000, waitUntil: 'domcontentloaded' });
+    await this.waitForReady();
     await expect(this.rowContaining(name)).toBeVisible();
   }
 

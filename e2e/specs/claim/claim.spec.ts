@@ -69,7 +69,6 @@ test.describe('Claim', { tag: '@P0' }, () => {
     await claim.addEvent(name);
     createdEvents.push(name);
     await claim.expectSuccessToast();
-    await claim.gotoEvents();
     await claim.expectEventListed(name);
   });
 

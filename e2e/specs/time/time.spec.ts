@@ -65,7 +65,6 @@ test.describe('Time', { tag: '@P0' }, () => {
     await time.addCustomer(name);
     createdCustomers.push(name);
     await time.expectSuccessToast();
-    await time.gotoCustomers();
     await time.expectCustomerListed(name);
   });
 
