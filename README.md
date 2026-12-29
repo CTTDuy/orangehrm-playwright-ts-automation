@@ -54,10 +54,22 @@ npm run allure:open     # Allure dashboard (trends/severity)
 
 ## Status
 
-Last full local run: 16 Dec 2026, Playwright 1.60, Chromium. 72 of 72 E2E tests
-and 20 of 20 login tests passed.
+The full suite runs on GitHub Actions every Monday. The CI badge at the top shows
+the latest result on `master`, and the
+[Actions page](https://github.com/CTTDuy/orangehrm-playwright-ts-automation/actions/workflows/ci.yml)
+has every run. Pushes run the type check only, so look for a scheduled or manual
+run to see test results.
 
-Fixed in that pass, after the suite had gone red against the current demo:
+| Run | Result |
+|-----|--------|
+| 28 Dec 2026, scheduled, GitHub Actions | 93 passed in 4.0 minutes: 1 login setup, 72 E2E, 20 login tests |
+| 16 Dec 2026, local, Playwright 1.60, Chromium | 72 of 72 E2E and 20 of 20 login tests passed |
+
+The scheduled run on 21 Dec had one failure (ADM-003) and one test that passed only
+on retry. The cause was tests racing the app's own redirect after saving. Three
+tests with that problem were fixed on 24 Dec.
+
+Fixed on 16 Dec, after the suite had gone red against the current demo:
 
 - **Login setup timed out.** The dashboard redirect now takes longer than the
   5-second assertion default, which skipped every authenticated test. The setup
